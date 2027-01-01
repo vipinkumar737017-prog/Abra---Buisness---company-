@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Abra Business</title>
+    <meta name="description" content="Smart Market & Rate Intelligence, live rates, real-time purchasing alerts, parts scanner, and B2B order management." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Abra" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      window.__abraDeferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__abraDeferredInstallPrompt = e;
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__abraDeferredInstallPrompt = null;
+      });
+    </script>
+    <meta property="og:title" content="Abra Business" />
+    <meta property="og:description" content="Smart Market & Rate Intelligence, live rates, real-time purchasing alerts, parts scanner, and B2B order management." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @keyframes abraBootPopIn {
+        0% { opacity: 1; transform: scale(0.95) translateY(4px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      @keyframes abraBootFadeUp {
+        0% { opacity: 1; transform: translateY(4px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      #abra-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px;
+        user-select: none;
+        touch-action: none;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      #abra-boot-splash.abra-boot-hidden { display: none !important; }
+      .abra-boot-logo-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        animation: abraBootPopIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .abra-boot-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: 40px;
+        animation: abraBootFadeUp 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
+    <div id="abra-boot-splash" role="status" aria-live="polite" aria-label="Loading Abra Business">
+      <div style="flex:1" aria-hidden="true"></div>
+      <div class="abra-boot-logo-wrap">
+        <div style="display:inline-flex;align-items:baseline;gap:8px;line-height:1">
+          <span style="font-size:32px;font-weight:800;letter-spacing:-0.03em;color:#111111">Abra</span>
+          <span style="font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#16A34A">BUSINESS</span>
+        </div>
+      </div>
+      <div style="flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end" class="abra-boot-footer">
+        <span style="font-size:11px;font-weight:500;letter-spacing:0.03em;color:#94a3b8;line-height:1.35">from</span>
+        <span style="font-size:15px;font-weight:700;letter-spacing:-0.01em;color:#334155;line-height:1.3">Abra Tech</span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          // Clear legacy localStorage flag that permanently hid the splash across cold opens
+          window.localStorage.removeItem('abra_splash_shown_v1');
+          var p = (window.location.pathname || '').toLowerCase();
+          var h = (window.location.hash || '').toLowerCase();
+          var s = (window.location.search || '').toLowerCase();
+          var host = (window.location.hostname || '').toLowerCase();
+          var isOps = host === 'abra-core.internal' || host.endsWith('.internal') || host.startsWith('ops.') || host.startsWith('admin.') || p.startsWith('/founder') || p.startsWith('/admin') || p.startsWith('/_internal_ops') || h.startsWith('#/founder') || h.startsWith('#founder') || h.startsWith('#/admin') || h.startsWith('#admin') || s.indexOf('ops_secret=') !== -1;
+          var shown = window.sessionStorage.getItem('abra_splash_shown_v1') === '1';
+          if (isOps || shown) {
+            var splashEl = document.getElementById('abra-boot-splash');
+            if (splashEl) splashEl.classList.add('abra-boot-hidden');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
